@@ -1,28 +1,55 @@
-## Terraform
+# ----------------------
+# Terraform
+# ----------------------
 *.tfstate
 *.tfstate.backup
 *.tfplan
 *.tfvars*
 crash.log
+
 **/.terraform/
 **/.terraform.lock.hcl
+
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 
-## macOS
+# ----------------------
+# Ansible
+# ----------------------
+ansible/ansible-vault.pass
+ansible/.ansible/
+ansible/.venv/
+ansible/.DS_Store
+ansible/.envrc
+ansible/.python-version
+ansible/.idea/
+ansible/.vscode/
+ansible/**/*.pyc
+ansible/**/__pycache__/
+.ansible/
+
+# ----------------------
+# macOS system files (global)
+# ----------------------
 .DS_Store
 **/.DS_Store
 
-## Python venv
+# ----------------------
+# Python venv (anywhere)
+# ----------------------
 .venv/
 **/.venv/
 **/__pycache__/
 **/*.pyc
 
-## Editor junk
+# ----------------------
+# Editor junk
+# ----------------------
 .idea/
 .vscode/
 *.swp
 *~
+reinc.sh
+promt.txt
