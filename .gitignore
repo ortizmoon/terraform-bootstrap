@@ -1,0 +1,36 @@
+## Terraform
+**/.terraform/*
+**/.terragrunt-cache
+**/.terragrunt-cache/**
+
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+
+crash.log
+crash.*.log
+
+.terraform.lock.hcl
+
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+terragrunt-debug.tfvars.json
+
+## Secrets
+**/creds.hcl
+**/secrets.hcl
+**/gcs-credentials.json
+**/*-credentials.json
+
+## Junk
+**/.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
