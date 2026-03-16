@@ -4,7 +4,7 @@ include "root" {
 }
 
 include "common" {
-  path   = "${get_repo_root()}/infra/prod/common.hcl"
+  path   = "${get_repo_root()}/infra/prod/secrets.hcl"
   expose = true
 }
 

@@ -4,7 +4,7 @@ include "root" {
 }
 
 include "common" {
-  path   = "${get_repo_root()}/infra/prod/common.hcl"
+  path   = "${get_repo_root()}/infra/prod/secrets.hcl"
   expose = true
 }
 
@@ -21,26 +21,27 @@ inputs = merge(
     pm_datastore_id = "HDD_STOR"
 
     # VM identity
-    name      = "k8s-workers"
+    name      = "gitlab-server"
     node_name = "pve"
 
     # Networking
-    ip = "192.168.10.103"
+    ip = "192.168.10.6"
 
-  cpu        = 2
-  memory     = 1024
-  disk_size  = 240
+  cpu        = 4
+  memory     = 4096
+  disk_size  = 50
   disk_format = "qcow2"
   disk_ssd   = true
 
-  # extra_disks = {
-  #   data1 = {
-  #     datastore_id = "SSD_STOR"
-  #     size         = 45
-  #   }
+  extra_disks = {
+    data1 = {
+      datastore_id = "HDD_STOR"
+      size         = 100
+      file_format  = "raw"
+    }
   #   data2 = {
   #     datastore_id = "SSD_STOR"
   #     size         = 50
   #   }
-  # }
+  }
 })

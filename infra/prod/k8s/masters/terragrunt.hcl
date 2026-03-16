@@ -21,11 +21,11 @@ inputs = merge(
     pm_datastore_id = "HDD_STOR"
 
     # VM identity
-    name      = "gitlab"
+    name      = "k8s-control"
     node_name = "pve"
 
     # Networking
-    ip = "192.168.10.100"
+    ip = "192.168.10.102"
 
   cpu        = 2
   memory     = 1024

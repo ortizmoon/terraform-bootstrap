@@ -13,6 +13,7 @@ resource "proxmox_virtual_environment_vm" "this" {
 
   agent {
     enabled = true
+    timeout = "1m"
   }
 
   cpu {
