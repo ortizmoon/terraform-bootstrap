@@ -16,31 +16,15 @@ inputs = merge(
   include.root.inputs,
   include.common.inputs,
   {
-    # VM template and datastore
     pm_template_id  = 1001
     pm_datastore_id = "HDD_STOR"
+    node_name       = "pve"
 
-    # VM identity
-    name      = "proxy"
-    node_name = "pve"
+    name = "proxy"
+    ip   = "192.168.10.253"
 
-    # Networking
-    ip = "192.168.10.253"
-
-  cpu        = 4
-  memory     = 2048
-  disk_size  = 60
-  disk_format = "qcow2"
-  disk_ssd   = true
-
-  # extra_disks = {
-  #   data1 = {
-  #     datastore_id = "SSD_STOR"
-  #     size         = 45
-  #   }
-  #   data2 = {
-  #     datastore_id = "SSD_STOR"
-  #     size         = 50
-  #   }
-  # }
-})
+    cpu       = 4
+    memory    = 4000
+    disk_size = 50
+  }
+)
