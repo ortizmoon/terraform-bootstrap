@@ -8,6 +8,10 @@ include "common" {
   expose = true
 }
 
+locals {
+  gitlab = read_terragrunt_config(find_in_parent_folders("defaults.hcl"))
+}
+
 terraform {
   source = "${get_repo_root()}/infra/modules/vm"
 }
@@ -15,33 +19,20 @@ terraform {
 inputs = merge(
   include.root.inputs,
   include.common.inputs,
+  local.gitlab.locals.gitlab_defaults,
   {
-    # VM template and datastore
-    pm_template_id  = 1001
-    pm_datastore_id = "HDD_STOR"
+    name      = "gitlab"
+    ip        = "192.168.10.6"
+    cpu       = 4
+    memory    = 8000
+    disk_size = 50
 
-    # VM identity
-    name      = "gitlab-server"
-    node_name = "pve"
-
-    # Networking
-    ip = "192.168.10.6"
-
-  cpu        = 4
-  memory     = 4096
-  disk_size  = 50
-  disk_format = "qcow2"
-  disk_ssd   = true
-
-  extra_disks = {
-    data1 = {
-      datastore_id = "HDD_STOR"
-      size         = 100
-      file_format  = "raw"
+    extra_disks = {
+      data1 = {
+        datastore_id = "HDD_STOR"
+        size         = 100
+        file_format  = "raw"
+      }
     }
-  #   data2 = {
-  #     datastore_id = "SSD_STOR"
-  #     size         = 50
-  #   }
   }
-})
+)
